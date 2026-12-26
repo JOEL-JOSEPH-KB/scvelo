@@ -41,10 +41,7 @@ def invert(x: ndarray) -> ndarray:
     ndarray
         Inverted array.
     """
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        x_inv = 1 / x * (x != 0)
-    return x_inv
+    return 1 / np.where(x == 0, np.nan, x)
 
 
 def multiply(
